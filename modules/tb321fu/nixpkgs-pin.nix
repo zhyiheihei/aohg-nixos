@@ -73,13 +73,16 @@ let
     };
   };
 
+  # 上游这里还叠了 pinStoreOverlay：把本机编好的 umbriel/libcamera/pipewire/
+  # wireplumber 产物用 builtins.storePath 硬编码（13 个 /nix/store 路径）。
+  # 那些路径只在他们那台机器上存在，别处求值直接报
+  # "path ... is required, but there is no substituter that can build it"。
+  # 这里去掉这层覆盖，改用 ../../pkgs 里对应的真实 derivation 重新构建；
+  # 补丁集与版本不变。
   tabletPkgs = import sources.nixpkgs.outPath {
     system = "aarch64-linux";
     config.allowUnfree = true;
-    overlays = [
-      (import ../../pkgs)
-      pinStoreOverlay
-    ];
+    overlays = [ (import ../../pkgs) ];
   };
 
   # UPower 的 D-Bus 激活文件会和 dinit 管理的 upowerd 抢同一个总线名字。
