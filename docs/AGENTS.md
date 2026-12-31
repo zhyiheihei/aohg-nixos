@@ -35,7 +35,7 @@
 - 主机硬件相关的配置属于 `hardware/`：音频、蓝牙、显卡、电源、udev、显示/输入等设备差异依据实际内容放在对应主机分类中；字体配置也保留在主机。
 - 其余应用、桌面和系统配置优先采用通用实现；确实与设备绑定的部分留在主机。
 - 主机 `apps/`、`desktop/`、`system/`、`hardware/` 允许为空；没有主机专属内容时不要把通用文件复制回来。
-- 共享应用放在 `config/apps/`。Mech 和 Legion 通过 `config/apps/default.nix` 导入共享 bundle；TB321FU 按需显式导入共享应用文件。
+- 共享应用放在 `config/apps/`；TB321FU 按需显式导入共享应用文件。
 - 共享桌面配置放在 `config/desktop/`；共享系统声明放在 `config/system/`。
 - 模块注册不是自动收集：新增共享模块要加入对应聚合器的 `imports`；新增应用通常要加入 `config/apps/default.nix` 或主机 import；新增 TB321FU 模块要加入 `hosts/tb321fu/default.nix` 或对应 import 列表。漏加 import 不会报错，只会静默不生效。
 
@@ -87,8 +87,6 @@
 
 ```sh
 cd system
-nix-instantiate default.nix -A nixosConfigurations.Legion.config.system.build.toplevel
-nix-instantiate default.nix -A nixosConfigurations.Mech.config.system.build.toplevel
 nix-instantiate default.nix -A nixosConfigurations.tb321fu.config.system.build.toplevel
 ```
 

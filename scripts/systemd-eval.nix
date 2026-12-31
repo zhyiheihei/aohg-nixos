@@ -74,17 +74,6 @@ let
       (import ../config/system/time/default.nix)
       (import ../config/system/services/default.nix)
 
-      (import ../hosts/Legion/hardware/audio.nix)
-      (import ../hosts/Legion/hardware/power.nix)
-      (import ../hosts/Legion/hardware/bluetooth.nix)
-      (import ../hosts/Legion/system/jellyfin.nix)
-
-      (import ../hosts/Mech/hardware/audio.nix)
-      (import ../hosts/Mech/hardware/power.nix)
-      (import ../hosts/Mech/hardware/bluetooth.nix)
-      (import ../hosts/Mech/hardware/lact.nix)
-      (import ../hosts/Mech/hardware/virtualbox.nix)
-
       (import ../config/apps/Game/steam.nix)
       (import ../config/desktop/ydotool.nix)
       (import ../config/desktop/input/input-method.nix)

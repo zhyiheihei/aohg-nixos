@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runtime sanity check for the Legion dinit system.
+# Runtime sanity check for the TB321FU dinit system.
 # Usage: scripts/check.sh        (no root needed except where noted)
 # 故意不用 set -e：检查项失败后继续收集结果并在末尾汇总。
 set -u

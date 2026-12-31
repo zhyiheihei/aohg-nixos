@@ -66,15 +66,6 @@
     "Public"
     "Templates"
   ]
-  ++ lib.optionals (config.networking.hostName == "Mech") [
-    "Archive"
-    "Documents"
-    "Downloads"
-    "Games"
-    "Music"
-    "Pictures"
-    "Videos"
-  ]
   ++ lib.optionals (config.networking.hostName == "tb321fu") [
     "Documents"
     "Downloads"

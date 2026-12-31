@@ -61,11 +61,9 @@ if [[ -z "$err" ]]; then ok "fish -l 无输出"; else bad "fish 启动有输出�
 echo "== 4. 持久化：已生效的挂载/链接 vs 持久化根内容"
 # 不重新求值配置（完整求值要几分钟，且可能卡住）：已激活系统的 mount 表和
 # 指向持久化根的符号链接，就是“当前登记并生效”的集合。
-# home 的持久化根因机而异：Mech 是 btrfs 子卷 /persist-home，Legion 是 /persistent；
 # TB321FU 没有持久化 home，跳过这一项检查。
 if [[ -z "${PERSIST_HOME_ROOT:-}" ]]; then
   case "$HOST" in
-    Mech) PERSIST_HOME_ROOT=/persist-home ;;
     tb321fu) PERSIST_HOME_ROOT="" ;;
     *) PERSIST_HOME_ROOT=/persistent ;;
   esac
@@ -81,9 +79,8 @@ if not base.exists():
     print(f"  warn {root} 不存在，跳过"); sys.exit(0)
 home = pathlib.Path(f"/home/{user}")
 regd = set()
-# bind mount 的 FSROOT 是持久化根内的路径；Mech 的 btrfs 子卷名
-# （home-persist）会出现在前缀里，Legion 则直接以 /home/<user> 开头，
-# 所以只要求 FSROOT 含有 /home/<user> 这一段。
+# bind mount 的 FSROOT 是持久化根内的路径，因此只要求 FSROOT 含有
+# /home/<user> 这一段。
 out = subprocess.run(["findmnt","-rn","-o","TARGET,FSROOT"], capture_output=True, text=True).stdout
 for line in out.splitlines():
     parts = line.split()

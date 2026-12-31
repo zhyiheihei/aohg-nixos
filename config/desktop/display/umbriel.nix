@@ -42,8 +42,5 @@
     ".config/noctalia"
     ".config/umbriel"
     ".local/state/noctalia"
-  ]
-  ++ lib.optionals (config.networking.hostName == "Mech") [
-    ".local/share/backgrounds"
   ];
 }

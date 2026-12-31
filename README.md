@@ -1,6 +1,6 @@
 # aohg-nixos
 
-Legion、Mech 与 TB321FU 平板的 dinit NixOS 配置。仓库只保留 dinit 实现。
+TB321FU 平板的 dinit NixOS 配置。仓库只保留 dinit 实现。
 
 ## 结构
 
@@ -18,8 +18,6 @@ Legion、Mech 与 TB321FU 平板的 dinit NixOS 配置。仓库只保留 dinit �
 ```sh
 cd system
 
-nix-instantiate default.nix -A nixosConfigurations.Legion.config.system.build.toplevel
-nix-instantiate default.nix -A nixosConfigurations.Mech.config.system.build.toplevel
 nix-instantiate default.nix -A nixosConfigurations.tb321fu.config.system.build.toplevel
 ```
 

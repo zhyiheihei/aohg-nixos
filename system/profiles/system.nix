@@ -6,7 +6,7 @@
 # UKI 与 bootFiles 由 framework 的 boot.loader.uki 选项生成
 # （framework/modules/boot/loader.nix），这里只暴露构建结果。
 {
-  profile ? ../../hosts/Legion/default.nix,
+  profile ? ../../hosts/tb321fu/default.nix,
   system ? builtins.currentSystem,
 }:
 let

@@ -1,6 +1,6 @@
 # aohg-nixos 架构与操作
 
-Legion、Mech、TB321FU 的 NixOS 配置，使用 dinit 作为 PID 1，不使用 systemd。仓库当前只保留 dinit 实现。
+TB321FU 的 NixOS 配置，使用 dinit 作为 PID 1，不使用 systemd。仓库当前只保留 dinit 实现。
 
 ## 文档
 
@@ -39,22 +39,19 @@ Legion、Mech、TB321FU 的 NixOS 配置，使用 dinit 作为 PID 1，不使用
 - `hosts/<Host>/apps/`、`desktop/`、`system/` 只保留无法共享的主机差异；目录可以为空。
 - TB321FU 硬件模块在 `modules/tb321fu/hardware/`；该主机的声明配置在 `hosts/tb321fu/`。
 
-当前三台主机共享 `config/apps/Graphics/swayimg.nix`、`config/apps/System/flatpak.nix` 等通用应用配置；swayimg 的点阵字体补丁是 `pkgs.swayimg-legion`，由 Legion 通过声明选择，Mech/TB321FU 使用通用 `pkgs.swayimg`。
+当前只有 TB321FU，它共享 `config/apps/Graphics/swayimg.nix`、`config/apps/System/flatpak.nix` 等通用应用配置，使用通用 `pkgs.swayimg`。
 
 ## 构建
 
 ```sh
 cd system
 
-nix-instantiate default.nix -A nixosConfigurations.Legion.config.system.build.toplevel
-nix-instantiate default.nix -A nixosConfigurations.Mech.config.system.build.toplevel
 nix-instantiate default.nix -A nixosConfigurations.tb321fu.config.system.build.toplevel
 ```
 
 输出：
 
-- `nixosConfigurations.{Legion,Mech,tb321fu}`
-- `packages.x86_64-linux.{legion,mech}`
+- `nixosConfigurations.tb321fu`
 - `packages.aarch64-linux.tb321fu`
 
 TB321FU 是 aarch64 主机。在 x86_64 上可以求值；构建它的 `bootFiles` 需要 aarch64 builder 或 qemu-user。

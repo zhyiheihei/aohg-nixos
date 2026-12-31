@@ -37,12 +37,13 @@ nix-build tests -A boot           # 原测试路径，确认没有回归
 
 ## 2. 主机文件系统 + 启动链
 
-构建主机 bootFiles（以 Legion 为例）：
+构建主机 bootFiles（以 TB321FU 为例）：
 
 ```sh
 cd system
 nix-build profiles/system.nix -A bootFiles \
-  --arg profile ../hosts/Legion/default.nix
+  --arg profile ../hosts/tb321fu/default.nix \
+  --argstr system aarch64-linux
 ```
 
 等价的主机命令是 `nrs build`；它使用当前 `hosts/<Host>/default.nix` 构建。

@@ -18,15 +18,13 @@
 - 包定义和 package override 不要放进 `hosts/` 或 `config/`；本地包通过 `pkgs/updatable.txt`、`nrs update` 和 `nrs bump` 维护。
 - 当前只有 dinit 实现，不要添加 systemd 入口或回退配置。
 - 不要擅自修改格式、缩进、键顺序或 import 顺序；整理前先得到明确同意。
-- 修改 shared/host 配置后，确认 Legion、Mech、TB321FU 三台主机都能求值；构建 TB321FU 的 `bootFiles` 需要 aarch64 builder 或 qemu-user。
+- 修改 shared/host 配置后，确认 TB321FU 能求值；构建 `bootFiles` 需要 aarch64 builder 或 qemu-user。
 - 只有用户明确要求时才提交或推送；一次提交只做一件事。
 
 ## 验证
 
 ```sh
 cd system
-nix-instantiate default.nix -A nixosConfigurations.Legion.config.system.build.toplevel
-nix-instantiate default.nix -A nixosConfigurations.Mech.config.system.build.toplevel
 nix-instantiate default.nix -A nixosConfigurations.tb321fu.config.system.build.toplevel
 ```
 
